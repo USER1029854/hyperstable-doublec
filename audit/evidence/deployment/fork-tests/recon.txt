@@ -1,0 +1,118 @@
+No files changed, compilation skipped
+
+Ran 3 tests for test/Recon.t.sol:Recon
+[PASS] test_00_state() (gas: 901841)
+Logs:
+  fork block: 44649507
+  PM.liquidationManager(): 0x401E28035ECF5976Db0Fa5b657cbB12B160296Dc
+  buffer.rolesOf(LM_V2): 1
+  buffer.rolesOf(LM_V1): 1
+  buffer.rolesOf(owner): 0
+  DEPOSITOR_ROLE: 1
+  REDEEMER_ROLE: 2
+  ----- vault: 0
+    vault addr: 0x84f108D074f0F9513421d05632D4291cEa8cdd0b
+    MCR: 1300000000000000000
+    debtSnapshot: 4885128080236802405838
+    liquidatorRewardBps: 250000000000000000
+    bufferRewardsBps: 250000000000000000
+    buffer.deposits: 43057991651978732360
+    DEADZONE CR below: 1075000000000000000
+    sharePrice: 82076321210000000000
+  ----- vault: 1
+    vault addr: 0x6714cD43536E7E242923aCE3d301a3311DBca6BB
+    MCR: 1300000000000000000
+    debtSnapshot: 11898077013952662524
+    liquidatorRewardBps: 250000000000000000
+    bufferRewardsBps: 250000000000000000
+    buffer.deposits: 90112314132330
+    DEADZONE CR below: 1075000000000000000
+    sharePrice: 78405918200007125215000
+  ----- vault: 2
+    vault addr: 0xE7CEAcCAa613d8fde4e214d7F71c85933cD1F531
+    MCR: 1300000000000000000
+    debtSnapshot: 636054861287620374186
+    liquidatorRewardBps: 250000000000000000
+    bufferRewardsBps: 250000000000000000
+    buffer.deposits: 24238206667682201
+    DEADZONE CR below: 1075000000000000000
+    sharePrice: 2447974478140000000000
+  ----- vault: 3
+    vault addr: 0xC55fAB3DDcab42B6DD2358FBDc59950F832f67Fc
+    MCR: 1300000000000000000
+    debtSnapshot: 10484672087987856252846
+    liquidatorRewardBps: 250000000000000000
+    bufferRewardsBps: 250000000000000000
+    buffer.deposits: 156123146566283872599
+    DEADZONE CR below: 1075000000000000000
+    sharePrice: 84786111138955578239
+  ----- vault: 4
+    vault addr: 0x8e381F614C37dfd520694D3f42dC18D87456A236
+    MCR: 1300000000000000000
+    debtSnapshot: 0
+    liquidatorRewardBps: 250000000000000000
+    bufferRewardsBps: 250000000000000000
+    buffer.deposits: 1
+    DEADZONE CR below: 1075000000000000000
+    sharePrice: 84042171396698102900
+  ----- vault: 5
+    vault addr: 0x096870B1A51Ef8987495F8Dc772e80c9451581AC
+    MCR: 1300000000000000000
+    debtSnapshot: 0
+    liquidatorRewardBps: 250000000000000000
+    bufferRewardsBps: 250000000000000000
+    buffer.deposits: 6381533492422358
+    DEADZONE CR below: 1075000000000000000
+    sharePrice: 102818582041510786380
+  ----- vault: 6
+    vault addr: 0x6C52459f551572f7e7b16d15bd3E17B8E40bad97
+    MCR: 1600000000000000000
+    debtSnapshot: 0
+    liquidatorRewardBps: 250000000000000000
+    bufferRewardsBps: 250000000000000000
+    buffer.deposits: 1
+    DEADZONE CR below: 1150000000000000000
+    sharePrice: REVERT 0x19abf40e  <-- ORACLE STALE
+  ----- vault: 7
+    vault addr: 0x15a1151ba33f20Cd941998c3abf30a9499F939f5
+    MCR: 1300000000000000000
+    debtSnapshot: 0
+    liquidatorRewardBps: 250000000000000000
+    bufferRewardsBps: 250000000000000000
+    buffer.deposits: 1
+    DEADZONE CR below: 1075000000000000000
+    sharePrice: 4461250584192000000000
+  ----- vault: 8
+    vault addr: 0x4BaD651985DE0f35179489b153301cc372B28119
+    MCR: 1100000000000000000
+    debtSnapshot: 859549643936451951606
+    liquidatorRewardBps: 250000000000000000
+    bufferRewardsBps: 250000000000000000
+    buffer.deposits: 7354923423778013089
+    DEADZONE CR below: 1025000000000000000
+    sharePrice: REVERT 0x19abf40e  <-- ORACLE STALE
+  ----- vault: 9
+    vault addr: 0x25E5693009af1E197dCaEdD9eB5f0a30A8D6fe5C
+    MCR: 1300000000000000000
+    debtSnapshot: 0
+    liquidatorRewardBps: 250000000000000000
+    bufferRewardsBps: 250000000000000000
+    buffer.deposits: 1392001428944087866
+    DEADZONE CR below: 1075000000000000000
+    sharePrice: 83743656533404484500
+
+[PASS] test_01_activeLM_cannot_redeem() (gas: 97315)
+Logs:
+  notifyDeposit(0,0) from active LM: OK
+  redeem(0,...,1) from active LM: reverted Unauthorized()
+
+[PASS] test_02_nobody_can_redeem() (gas: 37711)
+Logs:
+  redeem reverts Unauthorized for: 0x401E28035ECF5976Db0Fa5b657cbB12B160296Dc
+  redeem reverts Unauthorized for: 0x8967034f7030230748ff60479ea8452190CfD114
+  redeem reverts Unauthorized for: 0x47a2B186Da70d53319936477791d6723BFE9ECab
+  redeem reverts Unauthorized for: 0x47a2B186Da70d53319936477791d6723BFE9ECab
+
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 82.95s (90.95s CPU time)
+
+Ran 1 test suite in 82.95s (82.95s CPU time): 3 tests passed, 0 failed, 0 skipped (3 total tests)

@@ -1,0 +1,10 @@
+{
+ "ContractName": "Vault",
+ "CompilerVersion": "v0.8.28+commit.7893614a",
+ "OptimizationUsed": "1",
+ "Runs": "200",
+ "EVMVersion": "cancun",
+ "Proxy": "0",
+ "Implementation": "",
+ "ConstructorArguments": "0000000000000000000000009fdbda0a5e284c32744d2f17ee5c74b284993463000000000000000000000000f70bc84851e03bce142d8a252bd6fd22bbcb2ca5"
+}

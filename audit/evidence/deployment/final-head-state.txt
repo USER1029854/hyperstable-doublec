@@ -1,0 +1,37 @@
+HEAD BLOCK 44648313
+vault 0: 0x84f108D074f0F9513421d05632D4291cEa8cdd0b
+   debt=4885.128080 USH  MCR=1.3  bufDeposits=43057991651978732360  deadzoneCR<1.075
+   sharePrice=81.85530521  collateralUSD=20168.4
+vault 1: 0x6714cD43536E7E242923aCE3d301a3311DBca6BB
+   debt=11.898077 USH  MCR=1.3  bufDeposits=90112314132330  deadzoneCR<1.075
+   sharePrice=78405.91820000712  collateralUSD=147.56
+vault 2: 0xE7CEAcCAa613d8fde4e214d7F71c85933cD1F531
+   debt=636.054861 USH  MCR=1.3  bufDeposits=24238206667682201  deadzoneCR<1.075
+   sharePrice=2447.97447814  collateralUSD=1455.23
+vault 3: 0xC55fAB3DDcab42B6DD2358FBDc59950F832f67Fc
+   debt=10484.672088 USH  MCR=1.3  bufDeposits=156123146566283872599  deadzoneCR<1.075
+   sharePrice=84.55773529914049  collateralUSD=14152.07
+vault 4: 0x8e381F614C37dfd520694D3f42dC18D87456A236
+   debt=0.000000 USH  MCR=1.3  bufDeposits=1  deadzoneCR<1.075
+   sharePrice=83.81586173418425  collateralUSD=23.71
+vault 5: 0x096870B1A51Ef8987495F8Dc772e80c9451581AC
+   debt=0.000000 USH  MCR=1.3  bufDeposits=6381533492422358  deadzoneCR<1.075
+   sharePrice=102.8185820415108  collateralUSD=1.3
+vault 6: 0x6C52459f551572f7e7b16d15bd3E17B8E40bad97
+   debt=0.000000 USH  MCR=1.6  bufDeposits=1  deadzoneCR<1.15
+   sharePrice=STALE/ERR  collateralUSD=n/a
+vault 7: 0x15a1151ba33f20Cd941998c3abf30a9499F939f5
+   debt=0.000000 USH  MCR=1.3  bufDeposits=1  deadzoneCR<1.075
+   sharePrice=4461.250584192  collateralUSD=2.11
+vault 8: 0x4BaD651985DE0f35179489b153301cc372B28119
+   debt=859.549644 USH  MCR=1.1  bufDeposits=7354923423778013089  deadzoneCR<1.025
+   sharePrice=STALE/ERR  collateralUSD=n/a
+vault 9: 0x25E5693009af1E197dCaEdD9eB5f0a30A8D6fe5C
+   debt=0.000000 USH  MCR=1.3  bufDeposits=1392001428944087866  deadzoneCR<1.075
+   sharePrice=83.51815071492328  collateralUSD=0.9
+
+VAULTS WITH debt>0 AND bufferDeposits>0 (affected): [0, 1, 2, 3, 8]
+SUM DEBT in affected vaults (USH): 16877.302750462684
+ALL 10 live vaults have bufferDeposits>0: True
+TOTAL debt all vaults (USH): 16877.302750462684
+TOTAL collateral USD (readable vaults): 35951.27

@@ -1,0 +1,48 @@
+VAULT RUNTIME-BYTECODE BINDING
+Baseline: vault 2 = 0xE7CEAcCAa613d8fde4e214d7F71c85933cD1F531,
+          VERIFIED on the explorer as `VaultV2`, solc 0.8.28, 6180 bytes runtime.
+solc metadata section starts at offset 6127 (CBOR 'ipfs' marker); code region = [0,6127).
+
+Claim tested: each vault below runs byte-identical CODE to that verified VaultV2,
+differing only in (a) the 20-byte `asset` immutable at 4 sites, (b) the 1-byte
+ERC4626 underlying-decimals immutable at offset 3395, (c) the metadata section.
+
+vault0  0x84f108D074f0F9513421d05632D4291cEa8cdd0b   asset=WHYPE
+   asset immutable identical at all 4 sites and equals live asset(): True
+   underlying-decimals immutable @3395: baseline=0x12 this=0x12
+   UNEXPLAINED differing code bytes: 0   -> BOUND TO VERIFIED SOURCE: True
+
+vault4  0x8e381F614C37dfd520694D3f42dC18D87456A236   asset=?
+   asset immutable identical at all 4 sites and equals live asset(): True
+   underlying-decimals immutable @3395: baseline=0x12 this=0x12
+   UNEXPLAINED differing code bytes: 0   -> BOUND TO VERIFIED SOURCE: True
+
+vault5  0x096870B1A51Ef8987495F8Dc772e80c9451581AC   asset=?
+   asset immutable identical at all 4 sites and equals live asset(): True
+   underlying-decimals immutable @3395: baseline=0x12 this=0x09
+   UNEXPLAINED differing code bytes: 0   -> BOUND TO VERIFIED SOURCE: True
+
+vault6  0x6C52459f551572f7e7b16d15bd3E17B8E40bad97   asset=LHYPE
+   asset immutable identical at all 4 sites and equals live asset(): True
+   underlying-decimals immutable @3395: baseline=0x12 this=0x12
+   UNEXPLAINED differing code bytes: 0   -> BOUND TO VERIFIED SOURCE: True
+
+vault7  0x15a1151ba33f20Cd941998c3abf30a9499F939f5   asset=?
+   asset immutable identical at all 4 sites and equals live asset(): True
+   underlying-decimals immutable @3395: baseline=0x12 this=0x06
+   UNEXPLAINED differing code bytes: 0   -> BOUND TO VERIFIED SOURCE: True
+
+vault8  0x4BaD651985DE0f35179489b153301cc372B28119   asset=thBILL
+   asset immutable identical at all 4 sites and equals live asset(): True
+   underlying-decimals immutable @3395: baseline=0x12 this=0x06
+   UNEXPLAINED differing code bytes: 0   -> BOUND TO VERIFIED SOURCE: True
+
+vault9  0x25E5693009af1E197dCaEdD9eB5f0a30A8D6fe5C   asset=?
+   asset immutable identical at all 4 sites and equals live asset(): True
+   underlying-decimals immutable @3395: baseline=0x12 this=0x12
+   UNEXPLAINED differing code bytes: 0   -> BOUND TO VERIFIED SOURCE: True
+
+ALL VAULTS BIND TO THE VERIFIED VaultV2 SOURCE: True
+
+vault 3 = 0xC55fAB3DDcab42B6DD2358FBDc59950F832f67Fc is 6706 bytes (structurally different)
+          and is independently VERIFIED as WrappedStakedHypeVault (extends VaultV2).
