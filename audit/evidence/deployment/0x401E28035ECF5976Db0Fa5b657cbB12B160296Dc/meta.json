@@ -1,0 +1,10 @@
+{
+ "ContractName": "LiquidationManagerV2",
+ "CompilerVersion": "v0.8.28+commit.7893614a",
+ "OptimizationUsed": "1",
+ "Runs": "200",
+ "EVMVersion": "cancun",
+ "Proxy": "0",
+ "Implementation": "",
+ "ConstructorArguments": "0000000000000000000000008adf2532c86ab123228d75eb9da5085dc3eaf5b900000000000000000000000035b2200ca9f7298ad3be73bd1cbfcc20c7886578"
+}

@@ -1,0 +1,10 @@
+{
+ "ContractName": "WrappedStakedHypeVault",
+ "CompilerVersion": "v0.8.28+commit.7893614a",
+ "OptimizationUsed": "1",
+ "Runs": "200",
+ "EVMVersion": "cancun",
+ "Proxy": "0",
+ "Implementation": "",
+ "ConstructorArguments": ""
+}

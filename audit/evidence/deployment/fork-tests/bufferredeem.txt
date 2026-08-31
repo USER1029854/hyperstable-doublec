@@ -1,0 +1,57 @@
+No files changed, compilation skipped
+
+Ran 5 tests for test/BufferRedeem.t.sol:BufferRedeemTest
+[PASS] test_A_works_above_deadzone() (gas: 616642)
+Logs:
+  measured CR: 1197613754944253605
+  missingShares: 0
+  collateral to liquidator: 148555876085287508034
+
+[PASS] test_B_reverts_below_deadzone() (gas: 558491)
+Logs:
+  CR: 1050000000000000000
+  deadzone: 1075000000000000000
+  buffer.deposits(3): 156123146566283872599
+  liquidate() REVERTED Unauthorized() -- solvent position cannot be closed
+
+[PASS] test_C_succeeds_once_REDEEMER_granted() (gas: 594642)
+Logs:
+  liquidate() SUCCEEDED after granting REDEEMER_ROLE (nothing else changed)
+  CR: 1047912035576221904
+  missingShares: 4278087746276630097
+  buffer.deposits before: 156123146566283872599
+  buffer.deposits after: 151845058820007242502
+  collateral to liquidator: 169778144097471437756
+
+[PASS] test_D_boundary_sweep() (gas: 6086543)
+Logs:
+  MCR: 1300000000000000000
+  predicted deadzone (CR below): 1075000000000000000
+  CR=1290000000000000001: OK      missingShares=0
+  CR=1200000000000000001: OK      missingShares=0
+  CR=1100000000000000001: OK      missingShares=0
+  CR=1080000000000000001: OK      missingShares=0
+  CR=1075500000000000001: REVERT  0x82b42900
+  CR=1075100000000000001: REVERT  0x82b42900
+  CR=1074900000000000001: REVERT  0x82b42900
+  CR=1074500000000000001: REVERT  0x82b42900
+  CR=1050000000000000000: REVERT  0x82b42900
+  CR=1020000000000000000: REVERT  0x82b42900
+  CR=1001000000000000000: REVERT  0x82b42900
+  CR=950000000000000000: REVERT  0x82b42900
+
+[PASS] test_calibration() (gas: 370448)
+Logs:
+  block: 44649491
+  target 130: %  -> measured CR = 1300000000000000001
+  target 125: %  -> measured CR = 1250000000000000001
+  target 120: %  -> measured CR = 1200000000000000001
+  target 115: %  -> measured CR = 1150000000000000001
+  target 110: %  -> measured CR = 1100000000000000001
+  target 105: %  -> measured CR = 1050000000000000000
+  target 100: %  -> measured CR = 1000000000000000000
+  target 95: %  -> measured CR = 950000000000000000
+
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 16.04s (46.92s CPU time)
+
+Ran 1 test suite in 16.04s (16.04s CPU time): 5 tests passed, 0 failed, 0 skipped (5 total tests)

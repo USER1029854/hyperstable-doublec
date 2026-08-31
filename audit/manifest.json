@@ -1,0 +1,119 @@
+{
+  "target": "Hyperstable CDP (hyperstable-cdp), HyperEVM chainId 999",
+  "pinned_head_block": 44649615,
+  "date": "2026-08-31",
+  "toolchain": {
+    "foundry": "1.5.1-stable b0a9dd9ceda36f63e2326ce530c10e6916f4b8a2",
+    "solc": "0.8.28",
+    "evm_version": "cancun"
+  },
+  "rpc": [
+    "https://rpc.hyperliquid.xyz/evm",
+    "https://rpc.purroofgroup.com"
+  ],
+  "claims": {
+    "FIND-1.shortfall_branch_calls_buffer_redeem": {
+      "tag": "deployment",
+      "files": [
+        "audit/evidence/deployment/0x401E28035ECF5976Db0Fa5b657cbB12B160296Dc/src/src/core/LiquidationManagerV2.sol"
+      ],
+      "loc": "lines 147-157 (redeem at 153)"
+    },
+    "FIND-1.redeem_is_onlyRoles_REDEEMER": {
+      "tag": "deployment",
+      "files": [
+        "audit/evidence/deployment/0x35b2200Ca9F7298Ad3BE73Bd1cbfCc20c7886578/src/src/core/LiquidationBuffer.sol"
+      ],
+      "loc": "line 73"
+    },
+    "FIND-1.onlyRoles_has_no_owner_bypass": {
+      "tag": "deployment",
+      "files": [
+        "audit/evidence/deployment/0x35b2200Ca9F7298Ad3BE73Bd1cbfCc20c7886578/src/node_modules/solady/src/auth/OwnableRoles.sol"
+      ],
+      "loc": "_checkRoles 98-110; onlyRoles 254-257; contrast onlyOwnerOrRoles 261, onlyRolesOrOwner 268"
+    },
+    "FIND-1.REDEEMER_never_granted_to_anyone": {
+      "tag": "deployment",
+      "files": [
+        "audit/evidence/deployment/buffer-RolesUpdated-events.json",
+        "audit/evidence/deployment/role-state-head.txt"
+      ],
+      "method": "full-range RolesUpdated log query from creation block 3724675 to head; exactly 2 events, both roles=1"
+    },
+    "FIND-1.active_LM_is_0x401E": {
+      "tag": "deployment",
+      "files": [
+        "audit/evidence/deployment/role-state-head.txt"
+      ],
+      "method": "PositionManager.liquidationManager() live read"
+    },
+    "FIND-1.end_to_end_revert_and_causal_proof": {
+      "tag": "deployment",
+      "files": [
+        "audit/evidence/deployment/fork-tests/bufferredeem.txt",
+        "poc/test/BufferRedeem.t.sol"
+      ],
+      "method": "fork at head; tests A/B/C/D"
+    },
+    "FIND-1.nobody_can_redeem_on_fork": {
+      "tag": "deployment",
+      "files": [
+        "audit/evidence/deployment/fork-tests/recon.txt",
+        "poc/test/Recon.t.sol"
+      ]
+    },
+    "FIND-1.all_10_vaults_armed_and_debt_figure": {
+      "tag": "deployment",
+      "files": [
+        "audit/evidence/deployment/final-head-state.txt"
+      ],
+      "method": "live getVault + buffer.deposits per vault at head; sum 16877.302750462683647 USH"
+    },
+    "FIND-1.interest_alone_does_not_reach_deadzone": {
+      "tag": "deployment",
+      "files": [
+        "audit/evidence/deployment/fork-tests/drift.txt",
+        "poc/test/Drift.t.sol"
+      ],
+      "method": "vm.warp 40y with accrueVaultDebt pranked from interest-rate strategy"
+    },
+    "FIND-1.no_redemption_path_in_PositionManager": {
+      "tag": "deployment",
+      "files": [
+        "audit/evidence/deployment/pm-impl-selectors.json"
+      ],
+      "method": "PUSH4 selector extraction from unverified impl 0x18495d92; 39/41 resolved"
+    },
+    "FIND-1.vault3_position_set_complete": {
+      "tag": "deployment",
+      "files": [
+        "poc/owners3.txt",
+        "audit/evidence/deployment/fork-tests/full-suite.txt"
+      ],
+      "method": "967 PositionUpdated logs (< 1000 page cap) -> 95 owners -> 2 live positions"
+    },
+    "FIND-2.stale_feeds_freeze_vault8": {
+      "tag": "deployment",
+      "files": [
+        "audit/evidence/deployment/fork-tests/oracle8-trace.txt",
+        "poc/test/Oracle8.t.sol"
+      ],
+      "method": "forge -vvvv trace showing second Pyth id reverting StalePrice()"
+    },
+    "vault_implementations_differ": {
+      "tag": "deployment",
+      "files": [
+        "audit/evidence/deployment/0xC55fAB3DDcab42B6DD2358FBDc59950F832f67Fc/src/src/core/vaults/WrappedStakedHypeVault.sol"
+      ],
+      "note": "vault3=WrappedStakedHypeVault (6706B, verified, extends VaultV2); all other vaults share the 6180B VaultV2 runtime"
+    },
+    "all_10_vaults_bind_to_verified_source": {
+      "tag": "deployment",
+      "files": [
+        "audit/evidence/deployment/vault-bytecode-binding.txt"
+      ],
+      "method": "runtime bytecode diff of vaults 0,4,5,6,7,8,9 against verified VaultV2 at vault 2; zero unexplained code bytes outside the asset immutable, the decimals immutable and the metadata section"
+    }
+  }
+}

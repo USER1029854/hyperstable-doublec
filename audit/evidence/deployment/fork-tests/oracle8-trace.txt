@@ -1,0 +1,65 @@
+No files changed, compilation skipped
+
+Ran 3 tests for test/Oracle8.t.sol:Oracle8
+[PASS] test_v6_sharePrice_reverts() (gas: 33018)
+Traces:
+  [33018] Oracle8::test_v6_sharePrice_reverts()
+    ├─ [0] VM::expectRevert(custom error 0xc31eb0e0: 19abf40e00000000000000000000000000000000000000000000000000000000)
+    │   └─ ← [Return]
+    ├─ [27129] 0x6C52459f551572f7e7b16d15bd3E17B8E40bad97::sharePrice() [staticcall]
+    │   ├─ [2599] 0x5748ae796AE46A4F1348a1693de4b50560485562::balanceOf(0x6C52459f551572f7e7b16d15bd3E17B8E40bad97) [staticcall]
+    │   │   └─ ← [Return] 2401880077059187583 [2.401e18]
+    │   ├─ [13132] 0x8Ae7B53caFe10Ef2Eb420c741477d1a33d72c512::fetchPrice() [staticcall]
+    │   │   ├─ [8163] 0xe9d69CdD6Fe41e7B621B4A688C5D1a68cB5c8ADc::getPriceNoOlderThan(0x9e3cadc2a8a0ebfd765b34d5ee5de77a4add3114672fc0b8d3ad09ac56940069, 3600) [staticcall]
+    │   │   │   ├─ [3261] 0x212797BF30Fd727010024Afe742dE7Ed34e98B41::getPriceNoOlderThan(0x9e3cadc2a8a0ebfd765b34d5ee5de77a4add3114672fc0b8d3ad09ac56940069, 3600) [delegatecall]
+    │   │   │   │   └─ ← [Revert] custom error 0x19abf40e
+    │   │   │   └─ ← [Revert] custom error 0x19abf40e
+    │   │   └─ ← [Revert] custom error 0x19abf40e
+    │   └─ ← [Revert] custom error 0x19abf40e
+    └─ ← [Stop]
+
+[PASS] test_v8_feed_is_stale() (gas: 24042)
+Traces:
+  [24042] Oracle8::test_v8_feed_is_stale()
+    ├─ [0] VM::expectRevert(custom error 0xc31eb0e0: 19abf40e00000000000000000000000000000000000000000000000000000000)
+    │   └─ ← [Return]
+    ├─ [18155] 0x4aF0B7fe63c2210295eEdBf237945f59aA69c0E9::fetchPrice() [staticcall]
+    │   ├─ [8383] 0xe9d69CdD6Fe41e7B621B4A688C5D1a68cB5c8ADc::getPriceNoOlderThan(0xeaa020c61cc479712813461ce153894a96a6c00b21ed0cfc2798d1f9a9e9c94a, 3600) [staticcall]
+    │   │   ├─ [3470] 0x212797BF30Fd727010024Afe742dE7Ed34e98B41::getPriceNoOlderThan(0xeaa020c61cc479712813461ce153894a96a6c00b21ed0cfc2798d1f9a9e9c94a, 3600) [delegatecall]
+    │   │   │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000005f5b4420000000000000000000000000000000000000000000000000000000000002cbdfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff8000000000000000000000000000000000000000000000000000000006a9557b7
+    │   │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000005f5b4420000000000000000000000000000000000000000000000000000000000002cbdfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff8000000000000000000000000000000000000000000000000000000006a9557b7
+    │   ├─ [3663] 0xe9d69CdD6Fe41e7B621B4A688C5D1a68cB5c8ADc::getPriceNoOlderThan(0x5b1bc5a579deba54dbaa9bc1c5b2e2b3f116d8d5ec27fbb3b9dc140a78e9f1e2, 3600) [staticcall]
+    │   │   ├─ [3261] 0x212797BF30Fd727010024Afe742dE7Ed34e98B41::getPriceNoOlderThan(0x5b1bc5a579deba54dbaa9bc1c5b2e2b3f116d8d5ec27fbb3b9dc140a78e9f1e2, 3600) [delegatecall]
+    │   │   │   └─ ← [Revert] custom error 0x19abf40e
+    │   │   └─ ← [Revert] custom error 0x19abf40e
+    │   └─ ← [Revert] custom error 0x19abf40e
+    └─ ← [Stop]
+
+[PASS] test_v8_sharePrice_reverts_so_no_liquidation() (gas: 70684)
+Traces:
+  [70684] Oracle8::test_v8_sharePrice_reverts_so_no_liquidation()
+    ├─ [0] VM::expectRevert(custom error 0xc31eb0e0: 19abf40e00000000000000000000000000000000000000000000000000000000)
+    │   └─ ← [Return]
+    ├─ [32317] 0x4BaD651985DE0f35179489b153301cc372B28119::sharePrice() [staticcall]
+    │   ├─ [2664] 0xfDD22Ce6D1F66bc0Ec89b20BF16CcB6670F55A5a::balanceOf(0x4BaD651985DE0f35179489b153301cc372B28119) [staticcall]
+    │   │   └─ ← [Return] 1030823599 [1.03e9]
+    │   ├─ [18155] 0x4aF0B7fe63c2210295eEdBf237945f59aA69c0E9::fetchPrice() [staticcall]
+    │   │   ├─ [8383] 0xe9d69CdD6Fe41e7B621B4A688C5D1a68cB5c8ADc::getPriceNoOlderThan(0xeaa020c61cc479712813461ce153894a96a6c00b21ed0cfc2798d1f9a9e9c94a, 3600) [staticcall]
+    │   │   │   ├─ [3470] 0x212797BF30Fd727010024Afe742dE7Ed34e98B41::getPriceNoOlderThan(0xeaa020c61cc479712813461ce153894a96a6c00b21ed0cfc2798d1f9a9e9c94a, 3600) [delegatecall]
+    │   │   │   │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000005f5b4420000000000000000000000000000000000000000000000000000000000002cbdfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff8000000000000000000000000000000000000000000000000000000006a9557b7
+    │   │   │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000005f5b4420000000000000000000000000000000000000000000000000000000000002cbdfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff8000000000000000000000000000000000000000000000000000000006a9557b7
+    │   │   ├─ [3663] 0xe9d69CdD6Fe41e7B621B4A688C5D1a68cB5c8ADc::getPriceNoOlderThan(0x5b1bc5a579deba54dbaa9bc1c5b2e2b3f116d8d5ec27fbb3b9dc140a78e9f1e2, 3600) [staticcall]
+    │   │   │   ├─ [3261] 0x212797BF30Fd727010024Afe742dE7Ed34e98B41::getPriceNoOlderThan(0x5b1bc5a579deba54dbaa9bc1c5b2e2b3f116d8d5ec27fbb3b9dc140a78e9f1e2, 3600) [delegatecall]
+    │   │   │   │   └─ ← [Revert] custom error 0x19abf40e
+    │   │   │   └─ ← [Revert] custom error 0x19abf40e
+    │   │   └─ ← [Revert] custom error 0x19abf40e
+    │   └─ ← [Revert] custom error 0x19abf40e
+    ├─ [28060] 0x8ADf2532c86aB123228D75Eb9DA5085DC3eAf5b9::getVault(8) [staticcall]
+    │   ├─ [23202] 0x18495d92B882C500Df4489aab8b8b36C78e3743C::getVault(8) [delegatecall]
+    │   │   └─ ← [Return] VaultData({ addr: 0x4BaD651985DE0f35179489b153301cc372B28119, asset: 0xfDD22Ce6D1F66bc0Ec89b20BF16CcB6670F55A5a, collateralSnapshot: 1023468670459193675227 [1.023e21], debtSnapshot: 859549643936451951606 [8.595e20], MCR: 1100000000000000000 [1.1e18], interestIndex: 1124592105776740807 [1.124e18], lastInterestIndexUpdate: 1786729800 [1.786e9], claimableInterest: 6183795935748397000 [6.183e18], debtCap: 0, minDebt: 10000000000000000000 [1e19] })
+    │   └─ ← [Return] VaultData({ addr: 0x4BaD651985DE0f35179489b153301cc372B28119, asset: 0xfDD22Ce6D1F66bc0Ec89b20BF16CcB6670F55A5a, collateralSnapshot: 1023468670459193675227 [1.023e21], debtSnapshot: 859549643936451951606 [8.595e20], MCR: 1100000000000000000 [1.1e18], interestIndex: 1124592105776740807 [1.124e18], lastInterestIndexUpdate: 1786729800 [1.786e9], claimableInterest: 6183795935748397000 [6.183e18], debtCap: 0, minDebt: 10000000000000000000 [1e19] })
+    └─ ← [Stop]
+
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 7.25s (10.32s CPU time)
+
+Ran 1 test suite in 7.65s (7.25s CPU time): 3 tests passed, 0 failed, 0 skipped (3 total tests)

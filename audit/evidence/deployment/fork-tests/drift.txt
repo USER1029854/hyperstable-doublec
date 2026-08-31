@@ -1,0 +1,34 @@
+No files changed, compilation skipped
+
+Ran 2 tests for test/Drift.t.sol:DriftTest
+[PASS] test_drift_from_MCR_into_deadzone() (gas: 2170087)
+Logs:
+  MCR: 1300000000000000000
+  deadzone below: 1075000000000000000
+  CR at t0: 1300000000000000001
+  +1y: CR=1300022761861922801
+  +2y: CR=1300022761861922801
+  +3y: CR=1300022761861922801
+  +4y: CR=1300022761861922801
+  +5y: CR=1300022761861922801
+  +10y: CR=1300022761861922801
+  +20y: CR=1300022761861922801
+  +30y: CR=1300022761861922801
+  +40y: CR=1300022761861922801
+
+[PASS] test_interest_rate_and_drift() (gas: 234991)
+Logs:
+  MCR: 1300000000000000000
+  interestIndex now: 1185594996163887346
+  lastInterestIndexUpdate: 1788073068
+  block.timestamp: 1788173871
+  vault debtSnapshot: 10484672087987856252846
+  borrower CR now: 1341840133287135177
+  interestIndex +1y: 1334082523696609392
+  implied APR (1e18): 125243045064434715
+  borrower CR +1y: 1341863627733163142
+  vault debt +1y: 11797804346789540150833
+
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 14.82s (21.12s CPU time)
+
+Ran 1 test suite in 14.82s (14.82s CPU time): 2 tests passed, 0 failed, 0 skipped (2 total tests)

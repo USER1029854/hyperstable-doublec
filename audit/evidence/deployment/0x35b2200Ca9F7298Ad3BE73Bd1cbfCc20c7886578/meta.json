@@ -1,0 +1,10 @@
+{
+ "ContractName": "LiquidationBuffer",
+ "CompilerVersion": "v0.8.28+commit.7893614a",
+ "OptimizationUsed": "1",
+ "Runs": "200",
+ "EVMVersion": "cancun",
+ "Proxy": "0",
+ "Implementation": "",
+ "ConstructorArguments": "0000000000000000000000008adf2532c86ab123228d75eb9da5085dc3eaf5b9"
+}
