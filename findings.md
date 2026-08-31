@@ -9,14 +9,25 @@ The mechanism is real, reachable, and now demonstrated end-to-end on a fork agai
 real live borrower. Three of the original report's supporting claims are wrong or
 incomplete; they are corrected below and they make the defect *broader*, not narrower.
 
+**But the severity is Medium, not High or Critical, and the "16,877 USH" figure is not an
+attacker's profit.** It is ~$16.9k, it is the protocol's entire debt, and it is the ceiling
+on *bad debt*, not a take. An attacker's own gain is `debt − abandoned collateral`, which
+is **negative** at the CR where the defect first bites and requires fronting ~1.3x the debt
+in unrecoverable collateral. See "Economics" under FIND-1. The finding stands on a broken
+solvency invariant, not on exploit profitability.
+
 ---
 
 ## FIND-1 [PROVEN] `LiquidationBuffer.redeem()` is unreachable by every caller, so any
 ## position that falls below `CR = 1e18 + (MCR−1e18)·liquidatorRewardBps` can never be liquidated
 
-Severity: **High.** Confidence: high (fork PoC + complete event reconstruction).
-Funds at risk: **16,877.30 USH** of live debt (the entire outstanding debt of the protocol),
-against **~$35.9k** of collateral the protocol becomes unable to seize.
+Severity: **Medium.** Confidence: high (fork PoC + complete event reconstruction).
+Funds at risk: **16,877.30 USH ≈ $16.9k** — the entire outstanding debt of the protocol,
+which is the *ceiling on protocol bad debt*, **not** an attacker's take. See
+"Economics" below: the attacker's own gain is the shortfall `debt − abandoned collateral`,
+which is *negative* at the point the defect first bites. Severity here is driven by the
+broken solvency invariant, not by exploit profitability, and it scales with TVL: at ~$17k
+of debt this is Medium; the identical code at $17M would be Critical.
 
 ### The defect
 
@@ -119,6 +130,49 @@ no defender and which the protocol cannot prevent.
 
 `test_C` is the causal proof: identical fork state, identical call, the **only** difference
 is the role bit — and the buffer then absorbs exactly the shortfall it was built to absorb.
+
+### Economics — what an attacker actually nets (this is NOT a $16.9k take)
+
+The borrower never *takes* the collateral: it stays locked in the position, and
+`withdraw` requires `CR >= MCR`, so it cannot be pulled out. The only gain is not
+repaying, so **profit = debt − abandoned collateral**, realised solely by defaulting.
+
+For the largest live position (vault 3, 10,457.36 USH debt, 165.50 wstHYPE at $84.56 =
+$13,994 collateral, CR 133.8% at head):
+
+| CR | wstHYPE move from head | collateral | walk-away P&L |
+|---|---|---|---|
+| 130.0% (liquidation opens) | −2.9%  | $13,595 | **−$3,137** — repay instead |
+| 107.5% (**dead zone opens**) | −19.7% | $11,242 | **−$784** — still repay instead |
+| 100.0% | −25.3% | $10,457 | **$0** — breakeven |
+| 90.0%  | −32.7% | $9,412  | **+$1,046** |
+| 75.0%  | −44.0% | $7,843  | **+$2,614** |
+| 50.0%  | −62.6% | $5,229  | **+$5,229** |
+
+Three consequences for how this should be graded:
+
+1. **At the moment the defect bites, defaulting is still a $784 loss.** Profit begins only
+   below CR 100% — a further 5.6 points, i.e. a 25.3% total collateral decline.
+2. **Capital required is ~1.3x the debt, unrecoverable.** To net $1,046 in a 33% crash the
+   borrower must have fronted $13,994 and abandoned $9,412 of it. Against this audit's
+   economic gate — *"a large held stake for a trivial take is capital-inefficient
+   yield-scraping, not a finding"* — the **attacker-profit framing largely fails.**
+3. **No privilege and no setup are required.** Borrowing is permissionless, `liquidate()`
+   is permissionless, and the buffer is already funded on all 10 vaults, so the branch is
+   armed with no attacker action at all. The binding constraint is the market move, not access.
+
+What the finding rests on is therefore **not** exploit profitability but the broken
+invariant: *a position below MCR must be liquidatable*. It is false for every vault,
+permanently, and only the buffer owner can repair it. The cost lands on USH holders as
+bad debt that liquidation can no longer cap. Reported under the "value moved from users to
+a beneficiary, even where the attacker's direct gain is small" clause — sized by funds at
+risk, not by attacker profit.
+
+The collateral price cannot be forced: the oracle is Pyth pull-based (off-chain aggregate),
+not a spot AMM, so there is no flash-loan path to it. One bounded caveat: with a 3600 s
+heartbeat, whoever submits the Pyth update may choose the least favourable price within the
+last hour. That is an edge worth tightening, but it is ~1 hour of volatility against a
+required 25% move, and I did not prove it exploitable.
 
 ### Beneficiary and reachability (honest characterisation)
 
